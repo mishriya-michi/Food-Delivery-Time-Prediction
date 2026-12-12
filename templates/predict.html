@@ -1,0 +1,240 @@
+```html
+{% extends 'base.html' %}
+{% block body %}
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header wow fadeIn" data-wow-delay="0.1s">
+    <div class="container">
+        <h1 class="display-3 mb-3 animated slideInDown">Predict</h1>
+    </div>
+</div>
+<!-- Page Header End -->
+
+
+<!-- Prediction Form Start -->
+<div class="container-xxl py-6">
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="section-header text-center mx-auto mb-5 wow fadeInUp"
+             data-wow-delay="0.1s" style="max-width: 550px;">
+
+            <h1 class="display-5 mb-3">Courier Delivery Time Prediction</h1>
+
+            <p>Enter the delivery details to predict the estimated delivery time.</p>
+
+        </div>
+
+
+        <!-- Form -->
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8 col-md-10 col-12 wow fadeInUp"
+                 data-wow-delay="0.3s">
+
+                <form action="{{ url_for('predict') }}" method="POST">
+
+                    <div class="row g-3">
+
+                        <!-- Distance -->
+                        <div class="col-md-6">
+                            <div class="form-floating">
+
+                                <input type="number"
+                                       class="form-control"
+                                       id="distance"
+                                       name="distance"
+                                       placeholder="Distance"
+                                       min="0.01"
+                                       step="any"
+                                       required>
+
+                                <label for="distance">Distance (km)</label>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Traffic Level -->
+                        <div class="col-md-6">
+                            <div class="form-floating">
+
+                                <select class="form-select"
+                                        id="traffic"
+                                        name="t_level"
+                                        required>
+
+                                    <option value="" selected disabled>Select Traffic Level</option>
+                                    <option value="Low">Low</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="High">High</option>
+
+                                </select>
+
+                                <label for="traffic">Traffic Level</label>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Preparation Time -->
+                        <div class="col-md-6">
+                            <div class="form-floating">
+
+                                <input type="number"
+                                       class="form-control"
+                                       id="preparation"
+                                       name="p_time"
+                                       placeholder="Preparation Time"
+                                       min="0"
+                                       step="1"
+                                       required>
+
+                                <label for="preparation">Preparation Time (minutes)</label>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Courier Experience -->
+                        <div class="col-md-6">
+                            <div class="form-floating">
+
+                                <input type="number"
+                                       class="form-control"
+                                       id="experience"
+                                       name="experience"
+                                       placeholder="Courier Experience"
+                                       min="0"
+                                       step="any"
+                                       required>
+
+                                <label for="experience">Courier Experience (years)</label>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Weather -->
+                        <div class="col-md-6">
+                            <div class="form-floating">
+
+                                <select class="form-select"
+                                        id="weather"
+                                        name="weather"
+                                        required>
+
+                                    <option value="" selected disabled>Select Weather</option>
+                                    <option value="Clear">Clear</option>
+                                    <option value="Foggy">Foggy</option>
+                                    <option value="Rainy">Rainy</option>
+                                    <option value="Snowy">Snowy</option>
+                                    <option value="Windy">Windy</option>
+
+                                </select>
+
+                                <label for="weather">Weather</label>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Time of Day -->
+                        <div class="col-md-6">
+                            <div class="form-floating">
+
+                                <select class="form-select"
+                                        id="time"
+                                        name="time"
+                                        required>
+
+                                    <option value="" selected disabled>Select Time of Day</option>
+                                    <option value="Morning">Morning</option>
+                                    <option value="Afternoon">Afternoon</option>
+                                    <option value="Evening">Evening</option>
+                                    <option value="Night">Night</option>
+
+                                </select>
+
+                                <label for="time">Time of Day</label>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Vehicle Type -->
+                        <div class="col-md-6">
+                            <div class="form-floating">
+
+                                <select class="form-select"
+                                        id="vehicle"
+                                        name="vehicle"
+                                        required>
+
+                                    <option value="" selected disabled>Select Vehicle Type</option>
+                                    <option value="Scooter">Scooter</option>
+                                    <option value="Bike">Bike</option>
+                                    <option value="Car">Car</option>
+
+                                </select>
+
+                                <label for="vehicle">Vehicle Type</label>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Predict Button -->
+                        <div class="col-12 text-center mt-4">
+
+                            <button class="btn btn-primary rounded-pill py-3 px-5"
+                                    type="submit">
+
+                                Predict Delivery Time
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+
+                <!-- Prediction Result -->
+                {% if prediction is defined and prediction is not none %}
+
+                <div class="mt-5 text-center">
+
+                    <div class="bg-light rounded p-4">
+
+                        <h4 class="text-primary mb-3">
+                            Prediction Result
+                        </h4>
+
+                        <h2 class="text-success">
+                            {{ prediction }} Minutes
+                        </h2>
+
+                        <p class="mb-0">
+                            Estimated Delivery Time
+                        </p>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- Prediction Form End -->
+
+
+{% endblock body %}
+```
